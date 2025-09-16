@@ -12,8 +12,8 @@ import {
   FaNewspaper,
 } from "react-icons/fa";
 import { Link } from "react-router-dom";
-import Interactive from "../components/Interactive";
-import Mathematicians from "../components/Mathematicians";
+// import Interactive from "../components/Interactive";
+// import Mathematicians from "../components/Mathematicians";
 
 export default function MathPage(): JSX.Element {
 // Sinflar (1–12)

@@ -9,6 +9,15 @@ import { FaFacebook, FaInstagram, FaTelegram, FaYoutube, FaTiktok } from "react-
 import { SiThreads } from "react-icons/si"; // Threads ikonkasi
 import "./Header.css";
 import MathPage from "./pages/MathPage";
+import PhysicsPage from "./pages/PhysicsPage";
+import BiologyPage from "./pages/BiologyPage";
+import ChemistryPage from "./pages/ChemistryPage";
+import AstroGeoPage from "./pages/AstroGeoPage";
+import HistoryPage from "./pages/HistoryPage";
+import LiteraturePage from "./pages/LiteraturePage";
+import LanguagesPage from "./pages/LanguagesPage";
+import BizPage from "./pages/BizPage";
+
 // import { NavLink } from "react-router-dom";
 import Header from "./pages/Header";
 
@@ -45,6 +54,20 @@ export default function App(): JSX.Element {
     <BrowserRouter>
       <Routes>
         {/* Home (asosiy) sahifa */}
+        <Route path="/physics" element={<PhysicsPage />} />
+        <Route path="/biology" element={<BiologyPage />} />
+        <Route path="/chemistry" element={<ChemistryPage />} />
+        <Route path="/astrogeo" element={<AstroGeoPage />} />
+        <Route path="/history" element={<HistoryPage />} />
+        <Route path="/literature" element={<LiteraturePage />} />
+        <Route path="/languages" element={<LanguagesPage />} />
+        <Route path="/biz" element={<BizPage />} />
+
+
+
+
+
+
         <Route
           path="/"
           element={

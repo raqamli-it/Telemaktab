@@ -32,7 +32,7 @@ export default function Header() {
             </NavLink>
           </li>
           <li className="menu-item">
-            <NavLink to="/astronomy" className={({ isActive }) => (isActive ? "active" : "")}>
+            <NavLink to="/astrogeo" className={({ isActive }) => (isActive ? "active" : "")}>
               Astronomiya Geografiya
             </NavLink>
           </li>
