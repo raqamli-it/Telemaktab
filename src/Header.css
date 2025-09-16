@@ -1,0 +1,82 @@
+/* Navbar umumiy */
+.header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(13, 13, 34, 0.123);
+  backdrop-filter: blur(6px);
+  padding: 15px 0;
+  z-index: 1000;
+}
+
+.nav {
+  display: flex;
+  justify-content: center;
+}
+
+.menu {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  margin: 0;
+  padding: 0;
+}
+
+.menu-item {
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+/* Hover effekt */
+.menu-item:hover {
+  transform: scale(1.2);
+  color: #FFD93D;
+}
+
+/* Pastida chiziq chiqishi */
+.menu-item::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  width: 0;
+  height: 3px;
+  background: #FFD93D;
+  transition: all 0.3s ease;
+  border-radius: 2px;
+  transform: translateX(-50%);
+}
+
+.menu-item:hover::after {
+  width: 100%;
+}
+
+.menu-item a {
+  text-decoration: none;   /* tagidagi chiziqni olib tashlaydi */
+  color: #fff;             /* oq rang */
+  transition: all 0.3s ease;
+  display: inline-block;
+  padding: 5px 8px;
+  border-radius: 6px;
+}
+
+/* Hover effekti */
+.menu-item a:hover {
+  transform: scale(1.2);
+  color: #FFD93D;
+  background: rgba(255, 217, 61, 0.1);
+}
+
+/* Agar aktiv bo'lsa (masalan Matematika sahifasida) */
+.menu-item a.active {
+  color: #FFD93D;
+  font-weight: 700;
+  border-bottom: 2px solid #FFD93D;
+}
+
+
+

@@ -1,0 +1,414 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap');
+
+/* Basic reset */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body,#root{height:100%}
+
+/* Hero background */
+.hero {
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, #07305a 0%, #0b3b6b 35%, #07213a 100%);
+  display: flex;
+  flex-direction: column; 
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.floating-wrap {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+.floating-item {
+  position: absolute;
+  color: white;
+  font-weight: bold;
+  user-select: none;
+  /* font-size: 16px; */
+}
+
+
+.center {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.word-container {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 2rem;
+}
+
+.final-word {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  gap: 0.2em;
+  font-size: 4rem;
+  font-weight: bold;
+  color: #222;
+}
+
+.ghost-row {
+  visibility: hidden;
+  height: 0;
+}
+
+.courier {
+  position: absolute;
+  font-size: 1.5rem;
+  color: #0070f3;
+  font-weight: bold;
+}
+
+.hero-text {
+  font-size: 1.3rem;
+  margin: 0.5rem 0;
+  font-weight: 600;
+}
+
+.hero-subtext {
+  font-size: 1rem;
+  color:aliceblue;
+}
+
+.features {
+  margin-top: 4rem;
+  display: flex;
+  color: #222;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Umumiy card styling */
+.feature-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  max-width: 250px;
+  text-align: center;
+  color: #fff;
+  backdrop-filter: blur(10px);
+  border: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* 🔥 1 - klassik olov (qizil-sariq) */
+.feature-card:nth-child(1)::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from 0deg,
+    #ff0000,
+    #ff7f00,
+    #ffff00,
+    #ff0000
+  );
+  filter: blur(10px);
+  animation: fireFlow 6s linear infinite; /* 🔄 bir xil tezlik */
+  z-index: -1;
+}
+
+/* 🔥 2 - ko‘k-siyohrang olov */
+.feature-card:nth-child(2)::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from 0deg,
+    #0000ff,
+    #00ffff,
+    #8a2be2,
+    #0000ff
+  );
+  filter: blur(10px);
+  animation: fireFlow 6s linear infinite; /* 🔄 bir xil tezlik */
+  z-index: -1;
+}
+
+/* 🔥 3 - yashil-oltin olov */
+.feature-card:nth-child(3)::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from 0deg,
+    #00ff00,
+    #adff2f,
+    #ffff99,
+    #00ff00
+  );
+  filter: blur(10px);
+  animation: fireFlow 6s linear infinite; /* 🔄 bir xil tezlik */
+  z-index: -1;
+}
+
+/* 🔄 Umumiy aylanish animatsiyasi */
+@keyframes fireFlow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+
+/* 🔥 Yonib turgan effekt animatsiyasi */
+@keyframes glowPulse {
+  0% {
+    box-shadow: 0 0 15px rgba(0,200,255,0.4),
+                0 0 40px rgba(0,150,255,0.3),
+                0 0 60px rgba(0,100,255,0.2);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(0,220,255,0.8),
+                0 0 60px rgba(0,180,255,0.6),
+                0 0 90px rgba(0,120,255,0.4);
+  }
+  100% {
+    box-shadow: 0 0 15px rgba(0,200,255,0.4),
+                0 0 40px rgba(0,150,255,0.3),
+                0 0 60px rgba(0,100,255,0.2);
+  }
+}
+
+/* ✨ Yulduzchalar sochilishi */
+.feature-card::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background-image: radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,0.9), transparent),
+                    radial-gradient(1.5px 1.5px at 70% 80%, rgba(0,200,255,0.8), transparent),
+                    radial-gradient(1.8px 1.8px at 40% 60%, rgba(255,200,0,0.8), transparent),
+                    radial-gradient(1.2px 1.2px at 85% 20%, rgba(255,105,180,0.8), transparent);
+  background-repeat: no-repeat;
+  animation: starsMove 6s linear infinite;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.6;
+}
+
+.feature-card::after {
+  animation-duration: 9s;
+  opacity: 0.3;
+}
+
+/* ✨ Yulduzlarning harakati */
+@keyframes starsMove {
+  0% { transform: translate(0,0); opacity: 0.3; }
+  50% { transform: translate(10px, -15px); opacity: 0.9; }
+  100% { transform: translate(0,0); opacity: 0.3; }
+}
+
+.feature-card::before {
+  content: "";
+  position: absolute;
+  inset: -6px; /* tashqariga chiqsin */
+  border-radius: inherit;
+  background: conic-gradient(
+    from 0deg,
+    #ff4500,
+    #ff8c00,
+    #ffd700,
+    #ff4500
+  );
+  filter: blur(8px);
+  background-size: 200% 200%;
+  animation: fireFlow 3s linear infinite;
+  z-index: -1;
+}
+
+/* 🔥 yonuvchi effekt */
+@keyframes fireFlow {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.05); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+
+/* 🔥 Yonish effekt animatsiyasi */
+@keyframes fireGlow {
+  0% {
+    transform: scale(1);
+    opacity: 0.4;
+    filter: blur(18px);
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.9;
+    filter: blur(28px);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.4;
+    filter: blur(18px);
+  }
+}
+
+
+.planets-wrap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.planet {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #6fdfff, #0077ff);
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 15px rgba(0,0,0,0.3);
+}
+
+.planet.left {
+  left: 3%;
+}
+
+.planet.right {
+  right: 3%;
+}
+
+
+/* Yulduzlar konteyneri */
+.stars {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Har bir yulduz */
+.star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle 2s infinite ease-in-out;
+  opacity: 0.6;
+}
+
+/* ✨ Twinkle animatsiyasi */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.4); }
+}
+
+
+.star:nth-child(1) { top:10%; left:20%; animation-delay:0s; }
+.star:nth-child(2) { top:30%; left:60%; animation-delay:0.5s; }
+.star:nth-child(3) { top:70%; left:40%; animation-delay:1s; }
+.star:nth-child(4) { top:50%; left:80%; animation-delay:1.5s; }
+.star:nth-child(5) { top:20%; left:75%; animation-delay:2s; }
+.star:nth-child(6) { top:65%; left:15%; animation-delay:2.5s; }
+.star:nth-child(7) { top:85%; left:55%; animation-delay:3s; }
+.star:nth-child(8) { top:45%; left:25%; animation-delay:3.5s; }
+.star:nth-child(9) { top:15%; left:50%; animation-delay:4s; }
+.star:nth-child(10) { top:75%; left:70%; animation-delay:4.5s; }
+.star:nth-child(11) { top:35%; left:10%; animation-delay:5s; }
+.star:nth-child(12) { top:55%; left:90%; animation-delay:5.5s; }
+
+@keyframes floaty{
+  0%{transform:translateY(0) rotate(0deg)}
+  50%{transform:translateY(-28px) rotate(20deg)}
+  100%{transform:translateY(0) rotate(0deg)}
+}
+
+
+/* 🔥 Olov qatlami */
+.fire {
+  position: absolute;
+  top: -30px; /* kartaning ustidan chiqishi uchun */
+  left: 0;
+  width: 100%;
+  height: 50px;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 2; /* yuqorida ko‘rinsin */
+}
+
+.flame {
+  position: absolute;
+  bottom: 0;
+  width: 10px;
+  height: 25px;
+  background: radial-gradient(circle, rgba(255,200,0,0.9) 0%, rgba(255,80,0,0.7) 50%, transparent 100%);
+  border-radius: 50%;
+  animation: rise 1.5s infinite ease-out;
+  opacity: 0.8;
+}
+
+.flame:nth-child(1) { left: 10%; animation-delay: 0s; }
+.flame:nth-child(2) { left: 25%; animation-delay: 0.3s; }
+.flame:nth-child(3) { left: 40%; animation-delay: 0.6s; }
+.flame:nth-child(4) { left: 55%; animation-delay: 0.9s; }
+.flame:nth-child(5) { left: 70%; animation-delay: 1.2s; }
+.flame:nth-child(6) { left: 85%; animation-delay: 1.5s; }
+
+/* 🔥 Ko‘tarilish animatsiyasi */
+@keyframes rise {
+  0% { transform: translateY(0) scale(1); opacity: 0.9; }
+  50% { transform: translateY(-20px) scale(1.2); opacity: 0.6; }
+  100% { transform: translateY(-40px) scale(0.5); opacity: 0; }
+}
+
+/* yuqori yulduzlar uchun (agar qo'shimcha style kerak bo'lsa) */
+.stars-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 35vh;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+
+/* Center / word container */
+.center{position:relative;z-index:5;display:flex;align-items:center;justify-content:center}
+.word-container{width:100%;max-width:1000px;height:220px;position:relative;display:flex;align-items:center;justify-content:center}
+
+/* ghost row for measurement (hidden) */
+.ghost-row{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
+.ghost-letter{font-size:clamp(40px,6vw,96px);font-weight:800;opacity:0;user-select:none}
+
+/* courier symbols */
+.courier{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:clamp(28px,4vw,56px);color:rgba(255,255,255,0.9);text-shadow:0 6px 30px rgba(2,6,23,0.6);pointer-events:none;}
+
+/* final word */
+.final-word{position:absolute;display:flex;align-items:flex-end;justify-content:center;gap:0.2rem}
+.letter{font-size:clamp(48px,8vw,112px);font-weight:900;color:white;letter-spacing:-0.02em;
+  /* gradient text effect */
+  background:linear-gradient(90deg,#8be7ff,#7bd8ff 30%,#c6b3ff 70%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 12px 40px rgba(2,6,23,0.35);
+}
+

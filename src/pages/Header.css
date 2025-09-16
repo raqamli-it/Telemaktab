@@ -1,0 +1,66 @@
+.header {
+  width: 100%;
+  background: rgba(15, 15, 30, 0.85); /* yarim shaffof fon */
+  backdrop-filter: blur(10px);
+  padding: 12px 0;
+  position: fixed;   /* ✅ doim tepaga yopishib turadi */
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nav {
+  display: flex;
+  justify-content: center;
+}
+
+.menu {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  padding: 0;
+  margin: 0;
+}
+
+.menu-item a {
+  position: relative;
+  text-decoration: none;
+  color: #f0f0f0;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 6px 4px;
+  transition: color 0.3s ease, transform 0.2s ease;
+}
+
+/* Hover effekti */
+.menu-item a:hover {
+  transform: scale(1.05);
+  color: #4fc3f7; /* ✅ faqat ko‘k rang */
+}
+
+/* Tag chiziq */
+.menu-item a::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background: #4fc3f7;  /* ✅ faqat ko‘k */
+  transition: width 0.3s ease;
+}
+
+.menu-item a:hover::after {
+  width: 100%;
+}
+
+/* Aktiv menyu */
+.menu-item a.active {
+  color: #00e5ff;
+  font-weight: 600;
+}
+
+.menu-item a.active::after {
+  width: 100%;
+}

@@ -1,0 +1,112 @@
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+
+
+
+/* Floating background formulas (dense) */
+.floating-wrap{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.floating-item{
+  position:absolute;
+  font-size:clamp(12px,2.4vw,48px);
+  color:rgba(255,255,255,0.12);
+  transform-origin:center;
+  will-change: transform, opacity;
+  /* use CSS variables set from style attribute */
+  left: var(--left);
+  top: var(--top);
+  opacity: var(--opacity);
+  transform: translateY(0) rotate(var(--rot)) scale(var(--scale));
+  animation-name: floatyX, driftX;
+  animation-duration: var(--dur), calc(var(--dur) * 1.6);
+  animation-delay: var(--delay), var(--delay);
+  animation-timing-function: linear, ease-in-out;
+  animation-iteration-count: infinite, infinite;
+  mix-blend-mode: screen;
+}
+
+/* Vertical bobbing + gentle rotation */
+@keyframes floatyX {
+  0%   { transform: translateY(0)  rotate(var(--rot)) scale(var(--scale)); }
+  50%  { transform: translateY(-28px) rotate(calc(var(--rot) + 20deg)) scale(calc(var(--scale) * 1.02)); }
+  100% { transform: translateY(0)  rotate(var(--rot)) scale(var(--scale)); }
+}
+
+/* slow drifting along X for extra motion */
+@keyframes driftX {
+  0%   { transform: translateX(0); }
+  50%  { transform: translateX(20px); }
+  100% { transform: translateX(0); }
+}
+
+/* Responsive performance: kamaytirish mobil uchun */
+@media (max-width: 768px) {
+  .floating-item { font-size: clamp(10px,3vw,32px); opacity: calc(var(--opacity) * 0.8); }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .floating-item { animation: none !important; transform: none !important; opacity: 0.08; }
+}
+
+
+
+
+.drift1 { animation-name: drift1; }
+.drift2 { animation-name: drift2; }
+.drift3 { animation-name: drift3; }
+
+@keyframes drift1 {
+  0%   { transform: translate(0,0) rotate(var(--rot)) scale(var(--scale)); }
+  50%  { transform: translate(60px, 40px) rotate(calc(var(--rot) + 15deg)); }
+  100% { transform: translate(0,0) rotate(var(--rot)) scale(var(--scale)); }
+}
+@keyframes drift2 {
+  0%   { transform: translate(0,0) rotate(var(--rot)); }
+  50%  { transform: translate(-70px, 30px) rotate(calc(var(--rot) - 20deg)); }
+  100% { transform: translate(0,0) rotate(var(--rot)); }
+}
+@keyframes drift3 {
+  0%   { transform: translate(0,0) rotate(var(--rot)); }
+  50%  { transform: translate(40px, -60px) rotate(calc(var(--rot) + 30deg)); }
+  100% { transform: translate(0,0) rotate(var(--rot)); }
+}
